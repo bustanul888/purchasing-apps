@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Tambah Purchasing</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<script src="https://cdn.tailwindcss.com"></script>
+
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	</head>
+	<body class="bg-gray-100">
+		<div class="flex min-h-screen">
+			<aside class="w-64 bg-slate-800 text-white p-4">
+				<h2 class="text-xl font-bold mb-6">Purchasing</h2>
+				<nav class="space-y-2 text-sm">
+					<a href="dashboard.html" class="block px-3 py-2 rounded hover:bg-slate-700">
+						Dashboard
+					</a>
+					<a href="supplier.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Supplier </a>
+					<a href="item.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Item </a>
+					<a href="purchasing.html" class="block px-3 py-2 rounded bg-slate-700"> Purchasing </a>
+				</nav>
+			</aside>
+
+			<main class="flex-1 p-6">
+				<h1 class="text-2xl font-bold mb-6">Tambah Data Purchasing (Barang Masuk)</h1>
+
+				<div class="bg-white p-6 rounded shadow max-w-2xl">
+					<form id="purchasingForm" class="space-y-4">
+						<div>
+							<label class="block text-sm font-medium mb-1"> Supplier </label>
+							<select id="supplier" name="supplier_id" required class="w-full border rounded px-3 py-2">
+							</select>
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Item </label>
+							<select  id="item" name="item_id" required class="w-full border rounded px-3 py-2">
+							</select>
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Qty </label>
+							<input
+								type="number"
+								id="qty"
+								name="quantity"
+								min="1"
+								required
+								class="w-full border rounded px-3 py-2"
+							/>
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Harga Satuan </label>
+							<input type="number" readonly id="price" name="price" required class="w-full border rounded px-3 py-2" />
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Total Harga </label>
+							<input
+								type="text"
+								id="total"
+								name="total"
+								class="w-full border rounded px-3 py-2 bg-gray-100"
+								readonly
+							/>
+						</div>
+
+						<button
+							id="add-purchasing"
+							class="bg-emerald-600 text-white px-6 py-2 rounded hover:bg-emerald-700"
+						>
+							Simpan
+						</button>
+					</form>
+				</div>
+				  <div class="bg-white p-4 rounded shadow h-fit">
+					<h2 class="font-semibold mb-3">Keranjang Purchasing</h2>
+
+					<table class="w-full text-sm">
+						<thead class="bg-gray-50">
+						<tr>
+							<th class="p-2 text-left">Item</th>
+							<th class="p-2 text-right">Qty</th>
+							<th class="p-2 text-right">Total</th>
+							<th class="p-2"></th>
+						</tr>
+						</thead>
+						<tbody id="cartBody"></tbody>
+					</table>
+
+					<div class="border-t mt-3 pt-3 flex justify-between font-semibold">
+						<span>Grand Total</span>
+						<span id="grandTotal">Rp 0</span>
+					</div>
+
+					<button
+						id="submitPurchasing"
+						class="mt-4 w-full bg-blue-600 text-white py-2 rounded"
+					>
+						Submit Purchasing
+					</button>
+					</div>
+				</div>
+			</main>
+		</div>
+
+		<script type="module" src="./src/purchasing/purchasing.ts"></script>
+	</body>
+</html>

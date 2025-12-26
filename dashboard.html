@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Purchasing Dashboard</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<script src="https://cdn.tailwindcss.com"></script>
+
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	</head>
+	<body class="bg-gray-100">
+		<div class="flex min-h-screen">
+			<aside class="w-64 bg-slate-800 text-white p-4">
+				<h2 class="text-xl font-bold mb-6">Purchasing</h2>
+
+				<nav class="space-y-2 text-sm">
+					<a href="dashboard.html" class="block px-3 py-2 rounded bg-slate-700"> Dashboard </a>
+
+					<a href="supplier.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Supplier </a>
+
+					<a href="item.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Item </a>
+
+					<a href="purchasing.html" class="block px-3 py-2 rounded hover:bg-slate-700">
+						Purchasing
+					</a>
+				</nav>
+			</aside>
+
+			<main class="flex-1 p-6">
+				<h1 class="text-2xl font-bold mb-6">Dashboard Stok Barang</h1>
+
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+					<div class="bg-white p-4 rounded shadow">
+						<p class="text-sm text-gray-500">Total Item</p>
+						<h2 class="text-2xl font-bold" id="totalItem">0</h2>
+					</div>
+
+					<div class="bg-white p-4 rounded shadow">
+						<p class="text-sm text-gray-500">Total Stok</p>
+						<h2 class="text-2xl font-bold" id="totalStock">0</h2>
+					</div>
+
+					<div class="bg-white p-4 rounded shadow">
+						<p class="text-sm text-gray-500">Total Nilai Barang</p>
+						<h2 class="text-2xl font-bold" id="totalValue">Rp 0</h2>
+					</div>
+				</div>
+
+				<!-- Table -->
+				<div class="bg-white rounded shadow">
+					<div class="p-4 border-b font-semibold">Barang Masuk</div>
+
+					<table class="w-full text-sm">
+						<thead class="bg-gray-50">
+							<tr>
+								<th class="p-3 text-left">Nama Barang</th>
+								<th class="p-3 text-left">Qty</th>
+								<th class="p-3 text-left">Harga</th>
+								<th class="p-3 text-left">Total</th>
+							</tr>
+						</thead>
+						<tbody id="tableBody"></tbody>
+					</table>
+				</div>
+			</main>
+		</div>
+
+		<script src="/src/dashboard.ts" type="module"></script>
+	</body>
+</html>

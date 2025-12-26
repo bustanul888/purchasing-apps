@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Tambah Purchasing</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<script src="https://cdn.tailwindcss.com"></script>
+
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	</head>
+	<body class="bg-gray-100">
+		<div class="flex min-h-screen">
+			<aside class="w-64 bg-slate-800 text-white p-4">
+				<h2 class="text-xl font-bold mb-6">Purchasing</h2>
+				<nav class="space-y-2 text-sm">
+					<a href="dashboard.html" class="block px-3 py-2 rounded hover:bg-slate-700">
+						Dashboard
+					</a>
+					<a href="supplier.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Supplier </a>
+					<a href="item.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Item </a>
+					<a href="purchasing.html" class="block px-3 py-2 rounded bg-slate-700"> Purchasing </a>
+				</nav>
+			</aside>
+
+			<main class="flex-1 p-6">
+				<h1 class="text-2xl font-bold mb-6">Tambah Data Pemasok</h1>
+
+				<div class="bg-white p-6 rounded shadow max-w-2xl">
+					<form id="purchasingForm" class="space-y-4">
+						<div>
+							<label class="block text-sm font-medium mb-1"> Nama Pemasok </label>
+							<input
+								type="text"
+								id="name"
+								required
+								class="w-full border rounded px-3 py-2"
+								placeholder="Masukkan nama pemasok"
+							/>
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Email Pemasok </label>
+							<input
+								type="email"
+								id="email"
+								required
+								class="w-full border rounded px-3 py-2"
+								placeholder="Masukkan email pemasok"
+							/>
+						</div>
+
+						<div>
+							<label class="block text-sm font-medium mb-1"> Alamat </label>
+							<input type="text" id="address" required class="w-full border rounded px-3 py-2" />
+						</div>
+
+						<button
+							type="submit"
+							class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+						>
+							Simpan
+						</button>
+					</form>
+				</div>
+			</main>
+		</div>
+
+		<script type="module" src="../../src/supplier/updateSupplier.ts"></script>
+	</body>
+</html>

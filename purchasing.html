@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Purchasing List</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<script src="https://cdn.tailwindcss.com"></script>
+
+		<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+	</head>
+	<body class="bg-gray-100">
+		<div class="flex min-h-screen">
+			<aside class="w-64 bg-slate-800 text-white p-4">
+				<h2 class="text-xl font-bold mb-6">Purchasing</h2>
+
+				<nav class="space-y-2 text-sm">
+					<a href="dashboard.html" class="block px-3 py-2 rounded bg-slate-700"> Dashboard </a>
+
+					<a href="supplier.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Supplier </a>
+
+					<a href="item.html" class="block px-3 py-2 rounded hover:bg-slate-700"> Item </a>
+
+					<a href="purchasing.html" class="block px-3 py-2 rounded hover:bg-slate-700">
+						Purchasing
+					</a>
+				</nav>
+			</aside>
+
+			<main class="flex-1 p-6">
+				<h1 class="text-2xl font-bold mb-6">Purchasing List</h1>
+				<div class="flex justify-end">
+					<a href="add-purchasing.html" class="bg-blue-500 text-white px-4 py-2 rounded my-2 w-fit"
+						>Tambah Pembelian</a
+					>
+				</div>
+				<div class="bg-white rounded shadow">
+					<div class="p-4 border-b font-semibold">Barang Masuk</div>
+
+					<table class="w-full text-sm">
+						<thead class="bg-gray-50">
+							<tr>
+								<th class="p-3 text-left">Tanggal Masuk</th>
+								<th class="p-3 text-left">Nama Barang</th>
+								<th class="p-3 text-left">Pemasok</th>
+								<th class="p-3 text-left">Penerima</th>
+								<th class="p-3 text-left">Total</th>
+							</tr>
+						</thead>
+						<tbody id="tableBody"></tbody>
+					</table>
+				</div>
+			</main>
+		</div>
+
+		<script src="/src/purchasing/getPurchasing.ts" type="module"></script>
+	</body>
+</html>
