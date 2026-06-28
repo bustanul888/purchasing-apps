@@ -1,3 +1,5 @@
+import $ from 'jquery';
+import { authMiddleware, isAdmin } from '../helper/middleware';
 import { clearItems } from '../helper/localstorage';
 import { showErrorToast, showSuccessToast } from '../helper/toast';
 
@@ -38,32 +40,31 @@ export function postPurchasing(req: PurchasingPayload): void {
 		success: function () {
 			showSuccessToast('Purchasing berhasil');
 			clearItems();
+			setTimeout(() => {
+				window.location.href = 'purchasing.html';
+			}, 1500);
 		},
-		error: function () {
-			showErrorToast('Gagal menyimpan purchasing');
+		error: function (xhr) {
+			const message = xhr.responseJSON?.message || 'Gagal menyimpan purchasing';
+			showErrorToast(message);
 		},
 	});
 }
 
-let cart: Array<{ item_id: string; item_name: string; qty: number; price: number; total: number }> =
-	[];
+let cart: Array<{ item_id: string; item_name: string; qty: number; price: number; total: number }> = [];
+
 function rupiah(n: number): string {
 	return 'Rp ' + n.toLocaleString('id-ID');
 }
-$('#item').on('change', function () {
-	const price = $(this).find(':selected').data('price');
-	if (price) {
-		$('#price').val(price);
-		hitungTotal();
-	}
-});
-$('#qty, #price').on('input', hitungTotal);
+
 function hitungTotal() {
 	const qty = Number($('#qty').val());
 	const price = Number($('#price').val());
 	const total = qty * price;
 	$('#total').val(total ? rupiah(total) : '');
 }
+
+$('#qty, #price').on('input', hitungTotal);
 
 function renderCart() {
 	let rows = '';
@@ -73,13 +74,13 @@ function renderCart() {
 		total += item.total;
 
 		rows += `
-        <tr class="border-t">
-          <td class="p-2">${item.item_name}</td>
-          <td class="p-2 text-right">${item.qty}</td>
-          <td class="p-2 text-right">${rupiah(item.total)}</td>
-          <td class="p-2 text-right">
+        <tr class="border-b border-gray-100 hover:bg-[#EFF6FF]/50 transition-colors duration-150">
+          <td class="p-3 text-gray-700">${item.item_name}</td>
+          <td class="p-3 text-right text-gray-700">${item.qty}</td>
+          <td class="p-3 text-right text-gray-700 font-semibold">${rupiah(item.total)}</td>
+          <td class="p-3 text-center">
             <button
-              class="text-red-600 text-xs btn-remove"
+              class="text-red-600 hover:underline text-xs btn-remove font-medium"
               data-index="${index}">
               Hapus
             </button>
@@ -92,7 +93,8 @@ function renderCart() {
 	$('#grandTotal').text(rupiah(total));
 }
 
-$('#purchasingForm').on('submit', function (e) {
+// Binds to click event of the add button instead of form submit event
+$('#add-purchasing').on('click', function (e) {
 	e.preventDefault();
 
 	const itemId = $('#item').val()?.toString();
@@ -101,7 +103,7 @@ $('#purchasingForm').on('submit', function (e) {
 	const price = Number($('#price').val());
 
 	if (!itemId || qty <= 0 || price <= 0) {
-		alert('Lengkapi data item');
+		showErrorToast('Lengkapi data item (Item, Qty, dan Harga harus valid)');
 		return;
 	}
 
@@ -114,6 +116,11 @@ $('#purchasingForm').on('submit', function (e) {
 	});
 
 	renderCart();
+	
+	// Reset item inputs for adding next item
+	$('#item').val('');
+	$('#qty').val('');
+	$('#price').val('');
 	$('#total').val('');
 });
 
@@ -124,18 +131,25 @@ $(document).on('click', '.btn-remove', function () {
 });
 
 $('#submitPurchasing').on('click', function () {
+	const supplierVal = $('#supplier').val();
+	if (!supplierVal) {
+		showErrorToast('Pilih supplier terlebih dahulu');
+		return;
+	}
+
 	if (cart.length === 0) {
-		alert('Keranjang masih kosong');
+		showErrorToast('Keranjang masih kosong');
 		return;
 	}
 
 	const payload = {
-		supplier_id: $('#supplier').val()!.toString(),
+		supplier_id: supplierVal.toString(),
 		items: cart.map((item) => ({
 			item_id: item.item_id,
 			quantity: item.qty,
 		})),
 	};
+	
 	postPurchasing(payload);
 	console.log('Payload final:', payload);
 
@@ -144,8 +158,6 @@ $('#submitPurchasing').on('click', function () {
 });
 
 function render() {
-	let data: any[] = [];
-	console.log('Rendering supplier dropdown', data);
 	$.ajax({
 		url: `${import.meta.env.VITE_PUBLIC_BE_API}/supplier`,
 		method: 'GET',
@@ -156,9 +168,7 @@ function render() {
 			let select: string[] = [];
 			select.push('<option value="">-- Pilih Supplier --</option>');
 			responseData.forEach((i: any) => {
-				select.push(`
-<option value="${i.id}">${i.name}</option>
-			     `);
+				select.push(`<option value="${i.id}">${i.name}</option>`);
 			});
 
 			$('#supplier').html(select.join(''));
@@ -166,14 +176,11 @@ function render() {
 		error: function (xhr) {
 			const message = xhr.responseJSON?.message || 'Gagal memuat supplier';
 			showErrorToast(message);
-			return [];
 		},
 	});
 }
 
 function renderItem() {
-	let data: any[] = [];
-	console.log('Rendering item dropdown', data);
 	$.ajax({
 		url: `${import.meta.env.VITE_PUBLIC_BE_API}/item`,
 		method: 'GET',
@@ -184,9 +191,7 @@ function renderItem() {
 			let select: string[] = [];
 			select.push('<option value="">-- Pilih Item --</option>');
 			responseData.forEach((i: any) => {
-				select.push(`
-<option value="${i.id}">${i.name}</option>
-			     `);
+				select.push(`<option value="${i.id}">${i.name}</option>`);
 			});
 
 			$('#item').html(select.join(''));
@@ -194,7 +199,6 @@ function renderItem() {
 		error: function (xhr) {
 			const message = xhr.responseJSON?.message || 'Gagal memuat item';
 			showErrorToast(message);
-			return [];
 		},
 	});
 }
@@ -219,16 +223,24 @@ function fetchItem(id: string): Promise<any | null> {
 		});
 	});
 }
+
 $(document).ready(function () {
+	authMiddleware();
+	if (!isAdmin()) {
+		$('a[href="user.html"]').remove();
+	}
 	render();
 	renderItem();
+	
 	$('#item').on('change', async function () {
 		const itemId = $(this).val();
 		if (itemId) {
 			const item = await fetchItem(itemId.toString());
 			$('#price').val(item ? item.price : '');
+			hitungTotal();
 		} else {
 			$('#price').val('');
+			hitungTotal();
 		}
 	});
 });

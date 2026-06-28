@@ -1,51 +1,68 @@
+import { authMiddleware, isAdmin } from '../helper/middleware';
+import $ from 'jquery';
 import { showErrorToast, showSuccessToast } from '../helper/toast';
 import { fetchItem } from './fetchItemById';
 
-const path = window.location.pathname.split('/');
-const itemId = path[path.length - 2];
-function updateItem() {
-	const item = fetchItem(itemId);
-
-	if (item) {
-		$('#item-name').val(item.name);
-		$('#item-stock').val(item.stock);
-		$('#item-price').val(item.price);
+$(document).ready(function () {
+	authMiddleware();
+	if (!isAdmin()) {
+		$('a[href="user.html"]').remove();
 	}
-	const data = {
-		name: $('#item-name').val() ?? '',
-		stock: Number($('#item-stock').val()) ?? 0,
-		price: Number($('#item-price').val()) ?? 0,
-	};
-	$.ajax({
-		url: import.meta.env.PUBLIC_BE_API + '/item/' + itemId,
-		method: 'PUT',
-		contentType: 'application/json',
-		headers: {
-			Authorization: 'Bearer ' + localStorage.getItem('token'),
-		},
-		data: JSON.stringify({
-			...data,
-		}),
-		beforeSend: function () {
-			$('button[type=submit]').text('Loading...').prop('disabled', true);
-		},
+	if (!localStorage.getItem('token')) {
+		window.location.href = '/index.html';
+	}
 
-		success: function () {
-			showSuccessToast('Item berhasil diperbarui');
-			$('button[type=submit]').text('Simpan').prop('disabled', false);
-		},
-		error: function (xhr) {
-			const message = xhr.responseJSON?.message || 'Gagal memperbarui item';
-			showErrorToast(message);
-		},
-		complete: function () {
-			$('button[type=submit]').text('Simpan').prop('disabled', false);
-		},
+	const urlParams = new URLSearchParams(window.location.search);
+	const itemId = urlParams.get('id');
+
+	if (!itemId) {
+		showErrorToast('ID Item tidak ditemukan');
+		setTimeout(() => {
+			window.location.href = 'item.html';
+		}, 1500);
+		return;
+	}
+
+	// Fetch data by ID and instantly reset/populate form values
+	fetchItem(itemId, (item) => {
+		$('#nameItem').val(item.name);
+		$('#stock').val(item.stock);
+		$('#price').val(item.price);
 	});
 
-	console.log('Updating item with ID:', itemId);
-}
+	$('#post-item').on('submit', function (e) {
+		e.preventDefault();
 
-$(document).ready(function () {
-	updateItem();
+		const data = {
+			name: $('#nameItem').val() ?? '',
+			stock: Number($('#stock').val()) ?? 0,
+			price: Number($('#price').val()) ?? 0,
+		};
+
+		$.ajax({
+			url: `${import.meta.env.VITE_PUBLIC_BE_API || import.meta.env.PUBLIC_BE_API}/item/${itemId}`,
+			method: 'PUT',
+			contentType: 'application/json',
+			headers: {
+				Authorization: 'Bearer ' + localStorage.getItem('token'),
+			},
+			data: JSON.stringify(data),
+			beforeSend: function () {
+				$('button[type=submit]').text('Loading...').prop('disabled', true);
+			},
+			success: function () {
+				showSuccessToast('Item berhasil diperbarui');
+				setTimeout(() => {
+					window.location.href = 'item.html';
+				}, 1500);
+			},
+			error: function (xhr) {
+				const message = xhr.responseJSON?.message || 'Gagal memperbarui item';
+				showErrorToast(message);
+			},
+			complete: function () {
+				$('button[type=submit]').text('Simpan').prop('disabled', false);
+			},
+		});
+	});
 });

@@ -1,17 +1,23 @@
 import Toastify from 'toastify-js';
-import 'toastify-js/src/toastify.css'; // Import CSS-nya di sini
+import 'toastify-js/src/toastify.css';
 
 export const showToast = (message: string, type: 'success' | 'error' = 'success') => {
 	Toastify({
 		text: message,
 		duration: 3000,
-		gravity: 'top', // top atau bottom
-		position: 'right', // left, center atau right
-		stopOnFocus: true, // mencegah toast hilang saat di-hover
+		gravity: 'top',
+		position: 'right',
+		stopOnFocus: true,
 		style: {
-			background: type === 'success' ? '#22c55e' : '#ef4444', // Hijau Tailwind atau Merah Tailwind
-			borderRadius: '10px',
-			boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+			background:
+				type === 'success'
+					? 'linear-gradient(135deg, #677306, #7E8C0A)'
+					: 'linear-gradient(135deg, #DC2626, #EF4444)',
+			borderRadius: '12px',
+			boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.15)',
+			padding: '12px 20px',
+			fontSize: '14px',
+			fontFamily: 'Inter, sans-serif',
 		},
 	}).showToast();
 };

@@ -1,48 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 	<head>
 		<meta charset="UTF-8" />
-		<title>Login</title>
+		<title>Login — Purchasing App</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+		<meta
+			name="description"
+			content="Login ke aplikasi Purchasing untuk mengelola data supplier, item, dan pembelian."
+		/>
 		<script src="https://cdn.tailwindcss.com"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
-	<body class="bg-gray-100 min-h-screen flex items-center justify-center">
-		<div class="bg-white w-full max-w-md p-8 rounded-xl shadow-lg">
-			<h1 class="text-2xl font-bold text-center mb-6 text-gray-800">Login</h1>
-
-			<form id="loginForm" class="space-y-4">
-				<div>
-					<label class="block text-sm font-medium text-gray-700"> Username </label>
-					<input
-						type="text"
-						name="user_name"
-						required
-						class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-					/>
-				</div>
-
-				<div>
-					<label class="block text-sm font-medium text-gray-700"> Password </label>
-					<input
-						type="password"
-						name="password"
-						required
-						class="mt-1 w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500"
-					/>
-				</div>
-
-				<div id="error" class="text-sm text-red-600 hidden"></div>
-
-				<button
-					type="submit"
-					class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+	<body
+		class="bg-gradient-to-br from-[#063C73] to-[#032347] min-h-screen flex items-center justify-center p-4 font-['Inter']"
+	>
+		<div class="w-full max-w-md">
+			<div class="text-center mb-8">
+				<div
+					class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/15 backdrop-blur-sm mb-4"
 				>
-					Login
-				</button>
-			</form>
+					<svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							stroke-width="2"
+							d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
+						/>
+					</svg>
+				</div>
+				<h1 class="text-2xl font-bold text-white">Purchasing App</h1>
+				<p class="text-white/60 text-sm mt-1">Masuk ke akun Anda</p>
+			</div>
+			<div class="bg-white/95 backdrop-blur-md w-full p-8 rounded-2xl shadow-2xl">
+				<form id="loginForm" class="space-y-5">
+					<div>
+						<label class="block text-sm font-medium text-gray-700 mb-1.5">Username</label>
+						<input
+							type="text"
+							name="user_name"
+							id="input-username"
+							required
+							class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-700 focus:ring-2 focus:ring-[#063C73]/30 focus:border-[#063C73] placeholder:text-gray-400 transition-all duration-200 outline-none"
+							placeholder="Masukkan username"
+						/>
+					</div>
+					<div class="relative">
+						<div>
+							<label class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+							<input
+								type="password"
+								name="password"
+								id="input-password"
+								required
+								class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm text-gray-700 focus:ring-2 focus:ring-[#063C73]/30 focus:border-[#063C73] placeholder:text-gray-400 transition-all duration-200 outline-none"
+								placeholder="Masukkan password"
+							/>
+						</div>
+						<div
+							onclick="togglePassword()"
+							class="flex items-center justify-end absolute top-9 right-3"
+						>
+							<svg
+								width="24"
+								height="24"
+								viewBox="0 0 24 24"
+								fill="none"
+								xmlns="http://www.w3.org/2000/svg"
+							>
+								<path
+									d="M2.42012 12.7132C2.28394 12.4975 2.21584 12.3897 2.17772 12.2234C2.14909 12.0985 2.14909 11.9015 2.17772 11.7766C2.21584 11.6103 2.28394 11.5025 2.42012 11.2868C3.54553 9.50484 6.8954 5 12.0004 5C17.1054 5 20.4553 9.50484 21.5807 11.2868C21.7169 11.5025 21.785 11.6103 21.8231 11.7766C21.8517 11.9015 21.8517 12.0985 21.8231 12.2234C21.785 12.3897 21.7169 12.4975 21.5807 12.7132C20.4553 14.4952 17.1054 19 12.0004 19C6.8954 19 3.54553 14.4952 2.42012 12.7132Z"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+								<path
+									d="M12.0004 15C13.6573 15 15.0004 13.6569 15.0004 12C15.0004 10.3431 13.6573 9 12.0004 9C10.3435 9 9.0004 10.3431 9.0004 12C9.0004 13.6569 10.3435 15 12.0004 15Z"
+									stroke="currentColor"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</div>
+					</div>
+					<div id="error" class="text-sm text-red-600 hidden"></div>
+					<button
+						type="submit"
+						id="btn-login"
+						class="w-full bg-[#063C73] text-white py-2.5 rounded-lg font-medium shadow-sm hover:bg-[#0A4F8F] hover:shadow-md active:scale-[0.98] transition-all duration-200"
+					>
+						Login
+					</button>
+				</form>
+			</div>
+			<p class="text-center text-white/40 text-xs mt-6">
+				&copy; 2026 Purchasing App. All rights reserved.
+			</p>
 		</div>
-
 		<script type="module" src="/src/main.ts"></script>
 	</body>
 </html>
+
+<script>
+	function togglePassword() {
+		const passwordInput = document.getElementById('input-password');
+		const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+		passwordInput.setAttribute('type', type);
+	}
+</script>

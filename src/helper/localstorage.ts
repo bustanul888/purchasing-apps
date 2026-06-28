@@ -89,4 +89,6 @@ function removeItem(index: any) {
 	renderTable();
 }
 
+(window as any).removeItem = removeItem;
+
 $(document).ready(renderTable);

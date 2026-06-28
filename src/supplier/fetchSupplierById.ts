@@ -1,39 +1,32 @@
-interface Supplier {
+import $ from 'jquery';
+import { showErrorToast } from '../helper/toast';
+
+export interface Supplier {
 	id: string;
 	name: string;
 	email: string;
 	address: string;
 }
 
-function fetchSupplier(id: string): Supplier | null {
+export function fetchSupplier(id: string, callback: (supplier: Supplier) => void) {
 	$.ajax({
-		url: import.meta.env.PUBLIC_BE_API + '/supplier/' + id,
+		url: `${import.meta.env.VITE_PUBLIC_BE_API || import.meta.env.PUBLIC_BE_API}/supplier/${id}`,
 		method: 'GET',
 		headers: {
 			Authorization: 'Bearer ' + localStorage.getItem('token'),
 		},
 		success: function (data) {
-			console.log(data);
-			return {
+			console.log("Fetched supplier data:", data);
+			callback({
 				id: data.id,
 				name: data.name,
 				email: data.email,
 				address: data.address,
-			};
+			});
 		},
-		error: function () {
-			return null;
+		error: function (xhr) {
+			const message = xhr.responseJSON?.message || 'Gagal memuat data supplier';
+			showErrorToast(message);
 		},
 	});
-	return null;
 }
-
-$(document).ready(function () {
-	const path = window.location.pathname.split('/');
-	const supplierId = path[path.length - 2];
-	if (supplierId) {
-		fetchSupplier(supplierId);
-	}
-});
-
-export { fetchSupplier };

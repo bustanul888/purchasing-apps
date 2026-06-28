@@ -1,6 +1,11 @@
+import { authMiddleware, isAdmin } from '../helper/middleware';
 import { showErrorToast, showSuccessToast } from '../helper/toast';
 
 $(document).ready(function () {
+	authMiddleware();
+	if (!isAdmin()) {
+		$('a[href="user.html"]').remove();
+	}
 	$('#post-item').on('submit', function (e) {
 		e.preventDefault();
 
