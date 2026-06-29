@@ -6,7 +6,7 @@ $('#addItem').on('click', function () {
 	const qty = Number($('#qty').val());
 	const price = Number($('#price').val());
 
-	if (!itemId || qty <= 0 || price <= 0) {
+	if (!itemId || qty < 0 || price <= 0) {
 		alert('Lengkapi data item');
 		return;
 	}
